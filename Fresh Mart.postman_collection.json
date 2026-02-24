@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "0bff24c3-71f8-4992-876d-785e763e8652",
+    "name": "Fresh Mart",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52258036",
+    "_collection_link": "https://go.postman.co/collection/52258036-0bff24c3-71f8-4992-876d-785e763e8652?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetStoreDetails",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "my-secret-token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseUrl}}/store",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "store"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PostNewProduct",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "my-secret-token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"P0015\",\r\n  \"name\": \"Cherry\",\r\n  \"category\": \"Fruits\",\r\n  \"unit\": \"kg\",\r\n  \"price\": 1.5,\r\n  \"stock\": 50,\r\n  \"expiryDate\": \"2026-02-05\",\r\n  \"supplier\": \"Tropical Farms Ltd\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/store/inventory",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "store",
+            "inventory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateProduct",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "my-secret-token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"P0015\",\r\n  \"name\": \"Bananas\",\r\n  \"category\": \"Fruits\",\r\n  \"unit\": \"kg\",\r\n  \"price\": 1.2,\r\n  \"stock\": 45,\r\n  \"expiryDate\": \"2026-02-05\",\r\n  \"supplier\": \"Golda Farms Ltd\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/store/inventory/P0051",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "store",
+            "inventory",
+            "P0051"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteProduct",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "my-secret-token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/store/inventory/P001",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "store",
+            "inventory",
+            "P001"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
